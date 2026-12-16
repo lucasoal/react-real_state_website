@@ -1,1 +1,1 @@
-![](./public/assets/img/printscreen.png)
+![](./public/assets/img/banner.jpeg)
