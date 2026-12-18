@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PROPERTY_ICONS } from '../components/propertyIcons';
 
+const withBase = (path) =>
+  !path || path.startsWith('http')
+    ? path
+    : `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export default function Property() {
   const { id } = useParams();
   const [property, setProperty] = useState(null);
@@ -9,7 +14,7 @@ export default function Property() {
   const [activeTab, setActiveTab] = useState('info');
 
   useEffect(() => {
-    fetch('/properties.json')
+    fetch(`${import.meta.env.BASE_URL}properties.json`)
       .then(res => res.json())
       .then(data => {
         const found = data.find(p => p.id === id) || data[0];
@@ -113,7 +118,7 @@ export default function Property() {
               style={{ width: '100%', height: '220px', overflow: 'hidden', borderRadius: '8px', position: 'relative', cursor: 'pointer' }}
             >
               <img
-                src={imgUrl}
+                src={withBase(imgUrl)}
                 alt={`${property.title} - Foto ${index + 1}`}
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
@@ -149,7 +154,7 @@ export default function Property() {
               ❮
             </button>
             <img
-              src={imagesList[activeImageIndex]}
+              src={withBase(imagesList[activeImageIndex])}
               alt="Imagem ampliada do imóvel"
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
@@ -167,7 +172,7 @@ export default function Property() {
             {imagesList.map((imgUrl, thumbIdx) => (
               <img
                 key={thumbIdx}
-                src={imgUrl}
+                src={withBase(imgUrl)}
                 onClick={() => setActiveImageIndex(thumbIdx)}
                 alt={`Miniatura ${thumbIdx + 1}`}
                 onContextMenu={(e) => e.preventDefault()}
@@ -245,7 +250,7 @@ export default function Property() {
                       style={{ width: '100%', height: '260px', overflow: 'hidden', borderRadius: '8px', position: 'relative', cursor: 'pointer', background: 'var(--surface)', border: '1px solid var(--line-soft)' }}
                     >
                       <img
-                        src={plantaUrl}
+                        src={withBase(plantaUrl)}
                         alt={`Planta ${idx + 1}`}
                         onContextMenu={(e) => e.preventDefault()}
                         onDragStart={(e) => e.preventDefault()}

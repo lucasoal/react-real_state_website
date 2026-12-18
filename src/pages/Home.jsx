@@ -9,7 +9,7 @@ export default function Home() {
   const casaCount = properties.filter(p => p.price && p.type.includes('Residência') && p.price.includes('Sob Consulta')).length;
 
   useEffect(() => {
-    fetch('/properties.json')
+    fetch(`${import.meta.env.BASE_URL}properties.json`)
       .then(res => res.json())
       .then(data => setProperties(data))
       .catch(err => console.error("Erro ao carregar imóveis na Home:", err));
@@ -21,7 +21,7 @@ export default function Home() {
     <main>
       <section className="cinema-hero" aria-label="Boas-vindas">
         <div className="bg" aria-hidden="true">
-          <img src="/assets/img/hero.svg" alt="" />
+          <img src={`${import.meta.env.BASE_URL}assets/img/hero.svg`} alt="" />
         </div>
         <div className="cinema-inner">
           <div>
@@ -84,7 +84,7 @@ export default function Home() {
 
       <section className="section">
         <div className="two-col">
-          <img src="/assets/img/about.svg" alt="Consultor analisando plantas e projetos" />
+          <img src={`${import.meta.env.BASE_URL}assets/img/about.svg`} alt="Consultor analisando plantas e projetos" />
           <div className="content">
             <span className="eyebrow">Nossa atuação</span>
             <h2><span>Curadoria e orientação.</span></h2>

@@ -18,6 +18,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
+    // Bloqueia o clique direito em toda a aplicação
     useEffect(() => {
         const handleContextMenu = (e) => {
             e.preventDefault();

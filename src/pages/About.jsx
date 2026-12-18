@@ -21,12 +21,12 @@ export default function About() {
         </header>
         <div className="team-grid">
           <div className="team-member">
-            <img src="/assets/img/about.svg" alt="Corretor Responsável" />
+            <img src={`${import.meta.env.BASE_URL}assets/img/about.svg`} alt="Corretor Responsável" />
             <h3>Nome Sobrenome</h3>
             <span>Especialista Imobiliário</span>
           </div>
           <div className="team-member">
-            <img src="/assets/img/about.svg" alt="Consultor de Portfólio" />
+            <img src={`${import.meta.env.BASE_URL}assets/img/about.svg`} alt="Consultor de Portfólio" />
             <h3>Nome Sobrenome</h3>
             <span>Consultoria e Atendimento</span>
           </div>

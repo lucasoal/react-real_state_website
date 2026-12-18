@@ -19,7 +19,7 @@ export default function Listings() {
   const [garageOptions, setGarageOptions] = useState([]);
 
   useEffect(() => {
-    fetch('/properties.json')
+    fetch(`${import.meta.env.BASE_URL}properties.json`)
       .then(res => res.json())
       .then(data => {
         setProperties(data);
