@@ -6,5 +6,5 @@ import './index.css'; // Ou o caminho correto para o seu styles.css
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
         <App />
-    </React.StrictMode>,
+    </React.StrictMode>
 )
