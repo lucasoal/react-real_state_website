@@ -160,7 +160,7 @@ export default function Listings() {
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', width: '100%', maxWidth: 'auto' }}>
-          <button type="submit" className="btn btn-solid" style={{ flex: 1, minWidth: '100px', height: '42px'}}>Aplicar</button>
+          <button type="submit" className="btn btn-solid" style={{ flex: 1, minWidth: '100px', height: '42px' }}>Aplicar</button>
           <button
             type="button"
             className="btn btn-ghost"
