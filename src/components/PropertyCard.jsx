@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PROPERTY_ICONS } from '../components/propertyIcons';
 
+const withBase = (path) =>
+    !path || path.startsWith('http')
+        ? path
+        : `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export default function PropertyCard({ property, autoSlide = true }) {
     const navigate = useNavigate();
 
@@ -59,7 +64,7 @@ export default function PropertyCard({ property, autoSlide = true }) {
                 }}
             >
                 <img
-                    src={images[currentIndex]}
+                    src={withBase(images[currentIndex])}
                     alt={property.title}
                     loading="lazy"
                     onContextMenu={(e) => e.preventDefault()}
@@ -74,7 +79,7 @@ export default function PropertyCard({ property, autoSlide = true }) {
 
                 {prevIndex !== null && (
                     <img
-                        src={images[prevIndex]}
+                        src={withBase(images[prevIndex])}
                         alt=""
                         onContextMenu={(e) => e.preventDefault()}
                         onDragStart={(e) => e.preventDefault()}
