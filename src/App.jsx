@@ -11,13 +11,6 @@ import Property from './pages/Property';
 function ScrollToTop() {
     const { pathname } = useLocation();
 
-    // useEffect(() => {
-    //     window.scrollTo({
-    //         top: 0,
-    //         left: 0,
-    //         behavior: 'instant'
-    //     });
-    // }, [pathname]);
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [pathname]);
@@ -25,7 +18,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-    // Bloqueia o clique direito em toda a aplicação
     useEffect(() => {
         const handleContextMenu = (e) => {
             e.preventDefault();
@@ -37,7 +29,7 @@ export default function App() {
     }, []);
 
     return (
-        <Router>
+        <Router basename={import.meta.env.BASE_URL}>
             <ScrollToTop />
             <Header />
             <Routes>
